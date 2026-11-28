@@ -654,5 +654,36 @@ footer {
   <p>Diseño, calidad y estilo para tu hogar.</p>
 </footer>
 
+<audio id="musica" loop>
+    <source src="Pagina lavabos .wav" type="audio/wav">
+</audio>
+
+<button id="botonMusica" onclick="controlarMusica()"
+style="position:fixed; bottom:20px; right:20px;
+background:#222; color:white; padding:14px 20px;
+border:1px solid #aaa; border-radius:30px;
+cursor:pointer; z-index:9999;">
+
+▶ Reproducir música
+</button>
+
+<script>
+function controlarMusica() {
+    const audio = document.getElementById("musica");
+    const boton = document.getElementById("botonMusica");
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            boton.innerHTML = "⏸ Pausar música";
+        }).catch(() => {
+            boton.innerHTML = "▶ Reintentar música";
+        });
+    } else {
+        audio.pause();
+        boton.innerHTML = "▶ Reproducir música";
+    }
+}
+</script>
+  
 </body>
 </html>
