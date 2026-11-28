@@ -5,37 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lavabos GALA | Elegancia para tu hogar</title>
 
-  .catalogo {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px;
-    align-items: stretch;
-}
-
-.catalogo .producto {
-    width: 100%;
-    grid-column: auto !important;
-    margin: 0;
-}
-
-.catalogo .producto img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    display: block;
-}
-
-@media (max-width: 800px) {
-    .catalogo {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 550px) {
-    .catalogo {
-        grid-template-columns: 1fr !important;
-    }
-}
 <style>
 :root {
   --negro: #202020;
@@ -401,6 +370,7 @@ footer {
 
       <article class="producto">
         <img src="img 4.jpeg">
+        <div class="producto-info">
           <h3>GRAVITY</h3>
           <p>Diseño funcional con opciones de acabados.</p>
           <a class="boton" href="#contacto">Solicitar información</a>
