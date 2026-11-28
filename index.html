@@ -654,8 +654,9 @@ footer {
   <p>Diseño, calidad y estilo para tu hogar.</p>
 </footer>
 
-<audio id="musica" loop>
-    <source src="P%C3%A1gina%20lavabos%20.wav" type="audio/wav">
+
+<audio id="musica" loop preload="auto">
+    <source src="./P%C3%A1gina%20lavabos%20.wav" type="audio/wav">
 </audio>
 
 <button id="botonMusica" onclick="controlarMusica()"
@@ -663,27 +664,33 @@ style="position:fixed; bottom:20px; right:20px;
 background:#222; color:white; padding:14px 20px;
 border:1px solid #aaa; border-radius:30px;
 cursor:pointer; z-index:9999;">
-
 ▶ Reproducir música
 </button>
 
 <script>
-function controlarMusica() {
-    const audio = document.getElementById("musica");
-    const boton = document.getElementById("botonMusica");
+const audio = document.getElementById("musica");
+const boton = document.getElementById("botonMusica");
 
+function controlarMusica() {
     if (audio.paused) {
-        audio.play().then(() => {
+        audio.play()
+        .then(() => {
             boton.innerHTML = "⏸ Pausar música";
-        }).catch(() => {
-            boton.innerHTML = "▶ Reintentar música";
+        })
+        .catch(error => {
+            alert("No se pudo reproducir: " + error.message);
         });
     } else {
         audio.pause();
         boton.innerHTML = "▶ Reproducir música";
     }
 }
+
+audio.addEventListener("error", () => {
+    alert("No se encontró el archivo de música. Revisa su nombre y ubicación.");
+});
 </script>
+
   
 </body>
 </html>
